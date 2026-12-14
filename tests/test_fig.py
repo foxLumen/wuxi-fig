@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+# version: 1.2.2
+# author: harry.ran
+"""Run with python3 -m unittest discover -s tests. Set WUXI_BITMAPS=1 for rendering."""
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+from xml.etree import ElementTree
+
+SCRIPTS = Path(__file__).resolve().parents[1] / "skills/wuxi-fig/scripts"
+sys.path.insert(0, str(SCRIPTS))
+import export_diagram as export
+
+
+class FigureTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.folder = Path(tmp.name)
+        self.svg = self.folder / "sample.svg"
+        self.out = self.folder / "out.png"
+        self.out.write_bytes(b"previous")
+        self.svg.write_text('<svg width="80" height="60"/>')
+
+    def draw(self, layout, name, style="academic"):
+        out = self.folder / name
+        subprocess.run([sys.executable, str(SCRIPTS / "draw_example.py"),
+                        layout, str(out), "--style", style], check=True)
+        return out
+
+    def test_standalone_license(self):
+        skill = SCRIPTS.parent
+        target = self.folder/".agents/skills"/skill.name
+        shutil.copytree(skill, target)
+        license_text = (skill.parents[1]/"LICENSE").read_bytes()
+        self.assertIn(b"Copyright (c) 2026 harry.ran", license_text)
+        self.assertEqual((target/"LICENSE").read_bytes(), license_text)
+        header = (target/"SKILL.md").read_text().split("\n---\n", 1)[0]
+        self.assertIn("license: MIT", header.splitlines())
+
+    def test_examples(self):
+        for layout in "architecture topology context journey entity interaction sequence state".split():
+            for style in ("academic", "anime", "handdrawn", "tech"):
+                with self.subTest(layout=layout, style=style):
+                    f = self.draw(layout, "diagram.svg", style)
+                    self.assertTrue(ElementTree.parse(f).getroot().tag.endswith("}svg"))
+                    export.checked_inputs([f], 1)
+
+    def test_budget_before_render(self):
+        with patch.object(export, "render_sources") as renderer:
+            for content in ('<svg width="9000" height="1"/>', '<svg width="5000" height="4000"/>',
+                            '<svg width="2" height="2"><use href="other.svg"/></svg>',
+                            '<!DOCTYPE svg><svg width="2" height="2"/>',
+                            '<svg width="2" height="2"><script/></svg>',
+                            'x' * (export.MAX_BYTES + 1)):
+                self.svg.write_text(content)
+                with self.assertRaises(ValueError):
+                    export.export_diagram([self.svg], self.out)
+            self.svg.write_text('<svg width="4000" height="4000"/>')
+            for n in (3, 121):
+                with self.assertRaises(ValueError):
+                    export.export_diagram([self.svg]*n, self.out.with_suffix(".gif"))
+            with self.assertRaises(ValueError):
+                export.export_diagram([self.svg], self.out, scale=3)
+            renderer.assert_not_called()
+        self.assertEqual(self.out.read_bytes(), b"previous")
+
+    def test_static_elements_only(self):
+        tags = ("Script", "foreignObject", "STYLE", "Animate", "animateTransform",
+                "animateMotion", "animateColor", "set", "discard", "feImage", "iframe",
+                "EMBED", "object")
+        with patch.object(export, "render_sources") as renderer:
+            for tag in tags:
+                with self.subTest(tag=tag):
+                    self.svg.write_text(f'<svg width="20" height="20" xmlns:x="urn:test">'
+                                        f'<g><x:{tag}/></g></svg>')
+                    with self.assertRaisesRegex(ValueError, "静态 SVG"):
+                        export.export_diagram([self.svg], self.out)
+            renderer.assert_not_called()
+        self.svg.write_text('<svg width="20" height="20"><rect id="box"/><use href="#box"/></svg>')
+        self.assertEqual(export.checked_inputs([self.svg], 1), [self.svg.read_bytes()])
+
+    def test_missing_pillow(self):
+        with patch.dict(sys.modules, {"PIL": None, "PIL.Image": None}):
+            with self.assertRaisesRegex(ValueError, "Pillow"):
+                export.export_diagram([self.svg], self.out)
+
+    def test_write_failure_preserves_file(self):
+        class BrokenImage:
+            def save(self, path, image_format, **kwargs):
+                path.write_bytes(b"partial")
+                raise OSError("interrupted write")
+
+        with patch.object(export, "require_pillow"), patch.object(
+                export, "render_sources", return_value=[BrokenImage()]):
+            with self.assertRaises(OSError):
+                export.export_diagram([self.svg], self.out)
+        self.assertEqual(self.out.read_bytes(), b"previous")
+        self.assertEqual(set(self.folder.iterdir()), {self.svg, self.out})
+
+    def test_timeout_cleanup(self):
+        with patch.object(export.shutil, "which", return_value=None), \
+                patch.object(export, "chrome_frames", side_effect=subprocess.TimeoutExpired("chrome", 90)) as chrome:
+            with self.assertRaises(subprocess.TimeoutExpired):
+                export.render_sources([b""], 1)
+            self.assertFalse(chrome.call_args.args[2].exists())
+
+    @unittest.skipUnless(os.getenv("WUXI_BITMAPS") == "1", "optional renderer")
+    def test_bitmaps(self):
+        from PIL import Image, ImageSequence
+        for layout, ext, count in [("interaction", "png", 1), ("sequence", "jpg", 1), ("state", "gif", 6)]:
+            with Image.open(self.draw(layout, "result." + ext)) as image:
+                self.assertEqual(getattr(image, "n_frames", 1), count)
+                for frame in ImageSequence.Iterator(image):
+                    frame.load()
