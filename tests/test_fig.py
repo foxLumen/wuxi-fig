@@ -59,6 +59,17 @@ class FigureTests(unittest.TestCase):
                             sample = SCRIPTS.parents[2] / f"images/interaction.{lang}.svg"
                             self.assertEqual(f.read_bytes(), sample.read_bytes())
 
+    def test_payment_views(self):
+        root = SCRIPTS.parents[2]
+        for lang in ("zh-CN", "en"):
+            for view, image in (("checkout", "checkout"), ("sequence", "payment")):
+                with self.subTest(lang=lang, view=view):
+                    args = ["--lang", "en"] if lang == "en" else []
+                    subprocess.run([sys.executable, "-B", str(root / "examples/payment.py"),
+                                    view, str(self.svg), *args], check=True)
+                    self.assertEqual(self.svg.read_bytes(), (root / f"images/{image}.{lang}.svg").read_bytes())
+                    export.checked_inputs([self.svg], 1)
+
     def test_english_storyboards(self):
         for layout, count in (("state", 6), ("sequence", 5), ("interaction", 6)):
             frames = self.folder / layout
@@ -134,10 +145,10 @@ class FigureTests(unittest.TestCase):
         from PIL import Image, ImageSequence
         root = SCRIPTS.parents[2]
         for lang, doc in (("zh-CN", "README.zh-CN.md"), ("en", "README.md")):
-            sample = f"images/state.{lang}.gif"
+            sample = f"images/payment.{lang}.gif"
             self.assertIn(f"]({sample})", (root / doc).read_text())
             with Image.open(root / sample) as image:
-                self.assertEqual((image.size, image.n_frames, image.info.get("loop")), ((680, 294), 6, 0))
+                self.assertEqual((image.size, image.n_frames, image.info.get("loop")), ((710, 404), 7, 0))
                 for frame in ImageSequence.Iterator(image):
                     self.assertEqual(frame.info.get("duration"), 1200)
 

@@ -1,17 +1,36 @@
-# 从示例开始画图
+# 支付超时后，用户和系统分别经历了什么？
 
 [首页](../README.zh-CN.md) · [English](README.md)
 
-在下载的仓库根目录运行下面的命令。已安装到项目时，把路径开头的 `skills/` 换成 `.agents/skills/`。生成 SVG 只需 Python 3.9 或更高版本。
+这个例子假设支付渠道已经扣款，商户没收到回执。用户等到页面超时，又点了一次。两张图用的是同一笔虚构交易。
+
+**给产品经理看。** 页面显示“结果待确认”时，渠道已经扣了一次。第二次点击后，页面变成“已支付”，累计扣款笔数仍然是 1。
+
+![支付中、结果待确认和已支付三个状态对应的累计扣款笔数依次是零、一、一。](../images/checkout.zh-CN.svg)
+
+**给开发者看。** 看回执在哪里中断，再看第二次点击后的请求。两次都用支付单号 `P-42`，只有第一次发起扣款。
+
+![第一次支付成功但回执丢失，第二次只查原支付单状态。](../images/payment.zh-CN.svg)
+
+两张图和首页动画都来自 [payment.py](payment.py)。在下载的仓库根目录运行。SVG 只需要 Python 3.9 或更高版本，英文版加 `--lang en`。
+
+```sh
+python3 examples/payment.py checkout checkout.svg
+python3 examples/payment.py sequence payment.svg
+```
+
+要演示“查单后仍然没有结果”，可以让助手对照项目规则，在脚本里补出这条分支，重新生成两张图。先确认页面应该显示什么，避免把未确认的处理方式画成事实。
+
+## 八个内置示例
+
+支付案例单独放在仓库的 `examples/` 里。只安装技能时，可以从下面的内置示例开始，把命令里的 `skills/` 换成 `.agents/skills/`。
 
 ```sh
 python3 skills/wuxi-fig/scripts/draw_example.py interaction check-in.svg
 python3 skills/wuxi-fig/scripts/draw_example.py state retry.svg --style tech --frames-dir frames
 ```
 
-第一条命令生成下面的核销图。第二条生成重试状态图，并把六帧动画分别保存成编号的 SVG。加 `--lang en` 切换英文。`--style` 可选 `academic`（默认）、`handdrawn`、`anime` 或 `tech`，见[风格样张](../skills/wuxi-fig/references/styles.png)。
-
-![预约核销协作图。首次扫码后入场，重复扫码时核对原记录](../images/interaction.zh-CN.svg)
+第一条命令生成[门店协作图](../images/interaction.zh-CN.svg)。第二条生成任务重试状态图和六帧 SVG。用 `--lang en` 切换英文。`--style` 可选 `academic`（默认）、`handdrawn`、`anime` 或 `tech`，见[风格样张](../skills/wuxi-fig/references/styles.png)。
 
 | 示例 | 图里能看到什么 |
 | --- | --- |
@@ -31,12 +50,12 @@ python3 skills/wuxi-fig/scripts/draw_example.py state retry.svg --style tech --f
 本机需安装 Pillow，以及 `rsvg-convert` 或 Chrome/Chromium。中文出图还需要中文字体。`state`、`sequence` 和 `interaction` 提供内置动画。
 
 ```sh
-python3 skills/wuxi-fig/scripts/draw_example.py state retry.gif --duration 1200 --loop 0
-python3 skills/wuxi-fig/scripts/export_diagram.py check-in.svg -o check-in.png --scale 2
+python3 examples/payment.py sequence payment.gif
+python3 skills/wuxi-fig/scripts/export_diagram.py payment.svg -o payment.png --scale 2
 python3 skills/wuxi-fig/scripts/export_diagram.py frames/*.svg -o steps.gif
 ```
 
-第一条命令生成六帧循环动画，每帧停留 1.2 秒。最后一条按参数顺序合成已有帧，默认播放一次。每组帧单独放一个空目录，以免混入旧图。需要 JPEG 时，把 PNG 输出文件名改成 `check-in.jpg`。
+第一条命令重画首页的支付时序动画，共七帧，每帧 1.2 秒，循环播放。最后一条按参数顺序合成已有帧，默认播放一次。每组帧单独放一个空目录，以免混入旧图。需要 JPEG 时，把 PNG 输出文件名改成 `payment.jpg`。
 
 只渲染可信、标明像素尺寸且不依赖外部资源的静态 SVG。要保留旧图，请使用新文件名。一次最多 120 帧，单个 SVG 不超过 4 MiB，合计不超过 16 MiB。缩放后的单边上限为 8192 像素，单帧最多 1600 万像素，合计最多 3200 万像素。
 
@@ -49,7 +68,7 @@ python3 skills/wuxi-fig/scripts/export_diagram.py frames/*.svg -o steps.gif
 | 依赖关系经常增删，需要自动排版 | [Graphviz](https://graphviz.org/) 或 [D2](https://github.com/d2lang/d2) |
 | 开会时一起画草图，或交给同事拖动编辑 | [Excalidraw](https://github.com/excalidraw/excalidraw) 或 [draw.io](https://www.drawio.com/) |
 
-## 安装和数据去向
+## 安装与数据处理
 
 已下载源码时，可以把整个 `skills/wuxi-fig` 目录复制到项目的 `.agents/skills/`，这一步无需联网。先检查有没有同名目录，升级前备份本地改动。把自己的脚本放在技能目录外，方便以后单独卸载。再分发时保留 [MIT 许可](../LICENSE)。
 

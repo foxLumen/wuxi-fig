@@ -1,17 +1,36 @@
-# Drawing from an example
+# What happens when checkout times out?
 
 [Home](../README.md) · [简体中文](README.zh-CN.md)
 
-Run these commands from the repository root. If you installed the skill in your project, replace `skills/` with `.agents/skills/`. SVG needs only Python 3.9 or later.
+The provider charges the customer, but the merchant never receives the reply. The customer taps Pay again after the page times out. Both diagrams show the same fictional transaction.
+
+**For a product review.** The screen still says “Pending” when the provider has already recorded a charge. The second tap changes the display to “Paid.” The charge count stays at one.
+
+![The screen goes from Processing to Pending to Paid. The charge count goes from zero to one and stays there.](../images/checkout.en.svg)
+
+**For an engineering review.** Follow the lost response, then look at the request after the second tap. Both requests refer to payment `P-42`. Only the first asks for a charge.
+
+![The first payment succeeds, but the reply is lost. The second tap queries its status.](../images/payment.en.svg)
+
+[payment.py](payment.py) draws both views and the README animation. Run these commands from the downloaded repository root with Python 3.9 or later. Omit `--lang en` for Chinese.
+
+```sh
+python3 examples/payment.py checkout checkout.svg --lang en
+python3 examples/payment.py sequence payment.svg --lang en
+```
+
+What if the provider still has no result? Confirm what the page should show, then ask your agent to add that branch to the script and redraw both views.
+
+## Eight built-in examples
+
+The payment example lives in the repository’s `examples/` directory. If you installed only the skill, try these built-in examples instead. Replace `skills/` with `.agents/skills/` in your project.
 
 ```sh
 python3 skills/wuxi-fig/scripts/draw_example.py interaction check-in.svg --lang en
 python3 skills/wuxi-fig/scripts/draw_example.py state retry.svg --lang en --style tech --frames-dir frames
 ```
 
-The first command draws the check-in diagram below. The second saves the retry diagram and six numbered SVG frames. Omit `--lang en` for Chinese. Choose a [style](../skills/wuxi-fig/references/styles.png) with `--style academic` (default), `handdrawn`, `anime` or `tech`.
-
-![The first scan admits the customer. A second scan retrieves the previous check-in.](../images/interaction.en.svg)
+The first command draws the [check-in diagram](../images/interaction.en.svg). The second saves the retry diagram and six numbered SVG frames. Choose a [style](../skills/wuxi-fig/references/styles.png) with `--style academic` (default), `handdrawn`, `anime` or `tech`.
 
 | Example | What it shows |
 | --- | --- |
@@ -20,7 +39,7 @@ The first command draws the check-in diagram below. The second saves the retry d
 | `sequence` | Which messages the search page, service and index exchange |
 | `architecture` | Where search and indexing share data |
 | `topology` | How the office network connects to the ISP |
-| `context` | Who owns the booking and who sends the notification |
+| `context` | Who keeps the booking pass and who sends the notification |
 | `journey` | What a reader can do if a library pickup notice never arrives |
 | `entity` | How many check-ins a booking can have |
 
@@ -31,12 +50,12 @@ To draw your own case, copy the layout function from [draw_example.py](../skills
 Install Pillow and either `rsvg-convert` or Chrome/Chromium locally. Check that your system has fonts for the language you chose. The built-in animations are `state`, `sequence` and `interaction`.
 
 ```sh
-python3 skills/wuxi-fig/scripts/draw_example.py state retry.gif --lang en --duration 1200 --loop 0
-python3 skills/wuxi-fig/scripts/export_diagram.py check-in.svg -o check-in.png --scale 2
+python3 examples/payment.py sequence payment.gif --lang en
+python3 skills/wuxi-fig/scripts/export_diagram.py payment.svg -o payment.png --scale 2
 python3 skills/wuxi-fig/scripts/export_diagram.py frames/*.svg -o steps.gif
 ```
 
-The first GIF loops every six frames, with 1.2 seconds per frame. The last command plays the supplied frames once, in argument order. Use a fresh directory for each set of frames. For JPEG, change the PNG filename to `check-in.jpg`.
+The first command redraws the README animation. It loops through seven frames at 1.2 seconds per frame. The last command plays the supplied frames once, in argument order. Use a fresh directory for each set of frames. For JPEG, change the PNG filename to `payment.jpg`.
 
 Render only trusted, self-contained static SVGs with explicit pixel dimensions. Choose a new filename to preserve an existing image. The exporter accepts up to 120 frames, 4 MiB per SVG and 16 MiB total. At the chosen scale, each side must fit within 8,192 pixels. The limits are 16 million pixels per frame and 32 million per export.
 
