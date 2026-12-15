@@ -2,11 +2,15 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-Wuxi Fig helps coding agents **choose a diagram based on what the reader needs to know**. Looking at the same workflow, a product manager might ask where a customer got stuck. A developer might ask which call failed.
+Wuxi Fig lets your coding agent draw the same diagram in **four styles**. Choose academic (the default), hand-drawn, comic or blueprint.
 
-The agent checks the code, API contracts and business rules, then draws the SVG with Python. Keep the script alongside the diagram in Git so you can redraw it when the workflow changes.
+![A retryable error moves a running job into a retry delay. The four styles use academic, handdrawn, anime and tech.](skills/wuxi-fig/references/styles.en.svg)
+
+Ask your agent to “redraw this retry diagram in a hand-drawn style and keep every branch” or [generate all four versions from the command line](examples/README.md#one-diagram-in-four-styles).
 
 ## Why did two taps on Pay result in one charge?
+
+The agent checks the code, API contracts and business rules, then picks a diagram to answer the reader’s question. Keep the Python script alongside the SVG so you can redraw it when the workflow changes.
 
 **Developers can trace the calls in the sequence diagram.** The red arrow points back to the merchant. The × shows that the reply was lost in transit. When the customer taps Pay again after a timeout, the merchant only checks payment `P-42`.
 
@@ -30,16 +34,17 @@ DO_NOT_TRACK=1 npx skills@1.5.21 add foxLumen/wuxi-fig --skill wuxi-fig -a codex
 
 Reopen your project and try a diagram based on your own code.
 
-> Use wuxi-fig to draw a sequence diagram for a payment timeout. Check the API definitions in this repo. Show which calls request a charge and which only check status. List anything you can’t verify. Save the Python script and SVG together, with English labels.
+> Use wuxi-fig to draw a blueprint-style sequence diagram for a payment timeout. Check the API definitions in this repo. Show which calls request a charge and which only check status. List anything you can’t verify. Save the Python script and SVG together, with English labels.
 
-## Redraw the example
+## Redraw the payment and retry examples
 
 Run this from the downloaded repository root. SVG output only needs Python 3.9 or later.
 
 ```sh
 python3 examples/payment.py sequence payment.svg --lang en
+python3 skills/wuxi-fig/scripts/draw_example.py state retry.svg --lang en --style handdrawn
 ```
 
-The skill instructions and default labels are in Chinese. PNG, JPEG and GIF exports also need Pillow and a local renderer.
+Omit `--lang en` for Chinese labels. The skill instructions are in Chinese. PNG, JPEG and GIF exports also need Pillow and a local renderer.
 
 [Examples, export and tool comparison](examples/README.md) · [Skill instructions (Chinese)](skills/wuxi-fig/SKILL.md) · [Security](SECURITY.md) · [MIT license](LICENSE)

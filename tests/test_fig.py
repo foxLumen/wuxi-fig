@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# version: 1.3.1
+# version: 1.3.2
 # author: harry.ran
 """Run with python3 -m unittest discover -s tests. Set WUXI_BITMAPS=1 for rendering."""
 import os
@@ -15,6 +15,7 @@ from xml.etree import ElementTree
 SCRIPTS = Path(__file__).resolve().parents[1] / "skills/wuxi-fig/scripts"
 sys.path.insert(0, str(SCRIPTS))
 import export_diagram as export
+from svgkit import STYLES
 
 
 class FigureTests(unittest.TestCase):
@@ -45,7 +46,7 @@ class FigureTests(unittest.TestCase):
 
     def test_examples(self):
         for layout in "architecture topology context journey entity interaction sequence state".split():
-            for style in ("academic", "anime", "handdrawn", "tech"):
+            for style in STYLES:
                 for lang in ("zh-CN", "en"):
                     with self.subTest(layout=layout, style=style, lang=lang):
                         options = ["--lang", "en"] if lang == "en" else []
@@ -58,6 +59,23 @@ class FigureTests(unittest.TestCase):
                         if layout == "interaction" and style == "academic":
                             sample = SCRIPTS.parents[2] / f"images/interaction.{lang}.svg"
                             self.assertEqual(f.read_bytes(), sample.read_bytes())
+
+    def test_style_previews(self):
+        root = SCRIPTS.parents[2]
+        for lang, doc in (("zh-CN", "README.zh-CN.md"), ("en", "README.md")):
+            with self.subTest(lang=lang):
+                path = f"skills/wuxi-fig/references/styles.{lang}.svg"
+                self.assertIn(f"]({path})", (root / doc).read_text())
+                self.assertIn(f"](../{path})", (root / "examples" / doc).read_text())
+                svg = ElementTree.fromstring(export.checked_inputs([root / path], 1)[0])
+                flags = [e.text for e in svg.findall(".//{*}text") if e.text.startswith("--style ")]
+                self.assertCountEqual(flags, [f"--style {name}" for name in STYLES])
+                ids = [e.get("id") for e in svg.iter() if e.get("id")]
+                self.assertEqual(len(ids), len(set(ids)))
+                for element in svg.iter():
+                    for value in element.attrib.values():
+                        if value.startswith("url(#"):
+                            self.assertIn(value[5:-1], ids)
 
     def test_payment_views(self):
         root = SCRIPTS.parents[2]

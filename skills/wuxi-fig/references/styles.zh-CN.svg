@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 804 284" width="804" height="284" role="img" aria-label="同一次任务失败的四种画法">
+<title>同一次任务失败的四种画法</title>
+<defs></defs>
+<rect width="804" height="284" fill="#ffffff"/>
+<rect x="0" y="0" width="804" height="284" rx="0" fill="#d9dee3" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<g transform="translate(0 0)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 140" width="400" height="140" role="img" aria-label="学术">
+<title>学术</title>
+<defs><marker id="academic-m0" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 .5 L8.5 4.5 L0 8.5 z" fill="#8c3a36"/></marker></defs>
+<rect width="400" height="140" fill="#ffffff"/>
+<text x="20" y="26" font-size="19" text-anchor="start" font-weight="bold" fill="#181c20" font-family="Songti SC, STSong, Noto Serif CJK SC, Georgia, serif" dominant-baseline="middle">学术</text>
+<text x="380" y="26" font-size="14" text-anchor="end" font-weight="normal" fill="#4b525a" font-family="SFMono-Regular, Menlo, Consolas, PingFang SC, monospace" dominant-baseline="middle">--style academic</text>
+<rect x="20.0" y="73.0" width="112" height="42" rx="1.5" fill="#ffffff" stroke="#181c20" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="76" y="94" font-size="13" text-anchor="middle" font-weight="bold" fill="#181c20" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" dominant-baseline="middle">执行中</text>
+<rect x="268.0" y="73.0" width="112" height="42" rx="1.5" fill="#ffffff" stroke="#8c3a36" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="324" y="94" font-size="13" text-anchor="middle" font-weight="bold" fill="#181c20" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" dominant-baseline="middle">待重试</text>
+<path d="M 132 94 L 268 94" fill="none" stroke="#8c3a36" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#academic-m0)"/>
+<rect x="173.0" y="63.375" width="54.0" height="17.25" rx="1.5" fill="#ffffff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<text x="200.0" y="72.0" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#8c3a36" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" dominant-baseline="middle">暂时失败</text>
+</svg>
+</g>
+<g transform="translate(404 0)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 140" width="400" height="140" role="img" aria-label="手绘">
+<title>手绘</title>
+<defs><marker id="handdrawn-m0" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L8 4.5 L1 8" fill="none" stroke="#9a412e" stroke-width="1.5"/></marker></defs>
+<rect width="400" height="140" fill="#fffaf0"/>
+<text x="20" y="26" font-size="19" text-anchor="start" font-weight="bold" fill="#34342f" font-family="Kaiti SC, STKaiti, KaiTi, PingFang SC, sans-serif" dominant-baseline="middle">手绘</text>
+<text x="380" y="26" font-size="14" text-anchor="end" font-weight="normal" fill="#625c50" font-family="SFMono-Regular, Menlo, Consolas, PingFang SC, monospace" dominant-baseline="middle">--style handdrawn</text>
+<path d="M 20.0 94 C 19.0 79.72 41.28 72.0 76 73.0 S 134.0 79.3 132.0 94 S 109.6 116.0 76 115.0 S 18.0 107.44 20.0 94 Z" fill="#fffdf5" stroke="#34342f" stroke-width="1.4"/>
+<path d="M 43.52 111.64 Q 96.16 124.0 121.92 107.02" fill="none" stroke="#34342f" stroke-opacity=".72" stroke-width=".85"/>
+<text x="76" y="94" font-size="13" text-anchor="middle" font-weight="bold" fill="#34342f" font-family="Kaiti SC, STKaiti, KaiTi, PingFang SC, sans-serif" dominant-baseline="middle">执行中</text>
+<path d="M 268.0 94 C 267.0 79.72 289.28 72.0 324 73.0 S 382.0 79.3 380.0 94 S 357.6 116.0 324 115.0 S 266.0 107.44 268.0 94 Z" fill="#fffdf5" stroke="#9a412e" stroke-width="1.4"/>
+<path d="M 291.52 111.64 Q 344.16 124.0 369.92 107.02" fill="none" stroke="#9a412e" stroke-opacity=".72" stroke-width=".85"/>
+<path d="M280.0 101.0 l5 -7 M283.5 102.0 l5 -7 M287.0 103.0 l5 -7 M290.5 104.0 l5 -7" fill="none" stroke="#9a412e" stroke-width=".85"/>
+<text x="324" y="94" font-size="13" text-anchor="middle" font-weight="bold" fill="#34342f" font-family="Kaiti SC, STKaiti, KaiTi, PingFang SC, sans-serif" dominant-baseline="middle">待重试</text>
+<path d="M 132 94 C 176.88 95.37 223.12 92.63 268 94" fill="none" stroke="#9a412e" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#handdrawn-m0)"/>
+<rect x="173.0" y="63.375" width="54.0" height="17.25" rx="2.5" fill="#fffaf0" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<text x="200.0" y="72.0" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#9a412e" font-family="Kaiti SC, STKaiti, KaiTi, PingFang SC, sans-serif" dominant-baseline="middle">暂时失败</text>
+<path d="M 174.0 81.0 q 24.3 2 51.0 -1 m -35.1 4 l 25.919999999999998 -1" fill="none" stroke="#9a412e" stroke-width="1"/>
+</svg>
+</g>
+<g transform="translate(0 144)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 140" width="400" height="140" role="img" aria-label="漫画">
+<title>漫画</title>
+<defs><marker id="anime-m0" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 .5 L8.5 4.5 L0 8.5 z" fill="#a62756"/></marker><pattern id="anime-screen" width="3.5" height="3.5" patternUnits="userSpaceOnUse"><circle cx="1.7" cy="1.7" r=".82" fill="#49304a"/></pattern></defs>
+<rect width="400" height="140" fill="#fffdf8"/>
+<text x="20" y="26" font-size="19" text-anchor="start" font-weight="bold" fill="#241d32" font-family="Hiragino Sans GB, PingFang SC, Arial Black, sans-serif" dominant-baseline="middle">漫画</text>
+<text x="380" y="26" font-size="14" text-anchor="end" font-weight="normal" fill="#554761" font-family="SFMono-Regular, Menlo, Consolas, PingFang SC, monospace" dominant-baseline="middle">--style anime</text>
+<path d="M27.0 73.0 H132.0 V94 L126.0 115.0 H20.0 V94 Z" transform="translate(3 4)" fill="#241d32"/>
+<path d="M27.0 73.0 H132.0 V94 L126.0 115.0 H20.0 V94 Z" fill="#fffdf9" stroke="#241d32" stroke-width="2.3"/>
+<path d="M28.0 75.0 h14 l-13 38 h-7 v-19.0 Z" fill="url(#anime-screen)"/>
+<text x="76" y="94" font-size="13" text-anchor="middle" font-weight="bold" fill="#241d32" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" dominant-baseline="middle">执行中</text>
+<path d="M275.0 73.0 H380.0 V94 L374.0 115.0 H268.0 V94 Z" transform="translate(3 4)" fill="#241d32"/>
+<path d="M275.0 73.0 H380.0 V94 L374.0 115.0 H268.0 V94 Z" fill="#fffdf9" stroke="#a62756" stroke-width="2.3"/>
+<path d="M276.0 75.0 h14 l-13 38 h-7 v-19.0 Z" fill="url(#anime-screen)"/>
+<text x="324" y="94" font-size="13" text-anchor="middle" font-weight="bold" fill="#241d32" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" dominant-baseline="middle">待重试</text>
+<path d="M 132 94 L 268 94" fill="none" stroke="#a62756" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#anime-m0)"/>
+<path d="M 166.0 68.0 l -3 -8 12 2 4 -5 8 4 L 221.0 59.0 l 6 4 8 -2 -2 8 5 4 -6 5 2 7 -12 -2 -6 4 -8 -4 L 170.0 84.0 l 1 -6 -10 2 6 -8 Z" fill="#fff0b0" stroke="#a62756" stroke-width="1.7" stroke-linejoin="round"/>
+<text x="200.0" y="72.0" font-size="11.5" text-anchor="middle" font-weight="bold" fill="#a62756" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" dominant-baseline="middle">暂时失败</text>
+</svg>
+</g>
+<g transform="translate(404 144)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 140" width="400" height="140" role="img" aria-label="工程蓝图">
+<title>工程蓝图</title>
+<defs><marker id="tech-m0" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L8 4.5 L1 8" fill="none" stroke="#fca5a5" stroke-width="1.5"/></marker><pattern id="tech-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0 H0 V40" fill="none" stroke="#1e344d" stroke-width=".6" stroke-opacity=".55"/></pattern></defs>
+<rect width="400" height="140" fill="#0f1b29"/><rect width="400" height="140" fill="url(#tech-grid)"/>
+<text x="20" y="26" font-size="19" text-anchor="start" font-weight="bold" fill="#edf2f7" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" dominant-baseline="middle">工程蓝图</text>
+<text x="380" y="26" font-size="14" text-anchor="end" font-weight="normal" fill="#9fb3c8" font-family="SFMono-Regular, Menlo, Consolas, PingFang SC, monospace" dominant-baseline="middle">--style tech</text>
+<rect x="20.0" y="73.0" width="112" height="42" rx="2" fill="#142334" stroke="#edf2f7" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="76" y="94" font-size="13" text-anchor="middle" font-weight="bold" fill="#edf2f7" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" dominant-baseline="middle">执行中</text>
+<rect x="268.0" y="73.0" width="112" height="42" rx="2" fill="#142334" stroke="#fca5a5" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="324" y="94" font-size="13" text-anchor="middle" font-weight="bold" fill="#edf2f7" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" dominant-baseline="middle">待重试</text>
+<path d="M 132 94 L 268 94" fill="none" stroke="#fca5a5" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#tech-m0)"/>
+<circle cx="132" cy="94" r="2" fill="#0f1b29" stroke="#fca5a5" stroke-width="1"/>
+<rect x="173.0" y="63.375" width="54.0" height="17.25" rx="2" fill="#0f1b29" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<text x="200.0" y="72.0" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#fca5a5" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" dominant-baseline="middle">暂时失败</text>
+</svg>
+</g>
+</svg>

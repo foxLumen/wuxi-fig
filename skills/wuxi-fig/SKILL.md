@@ -1,15 +1,30 @@
 ---
 name: wuxi-fig
-description: 为软件应用的设计、开发和业务沟通绘图。从读者的问题出发，呈现用户与角色、业务场景、跨系统协作、部署拓扑、数据关系或运行行为。适用于需求评审、产品讲解、技术方案和演示，默认学术风 SVG，也可导出 PNG、JPG 和动态 GIF。
+description: 为软件设计和业务沟通绘图，支持学术（默认）、手绘、漫画、工程蓝图四种风格。可绘制架构图、业务流程图、用户旅程图、部署拓扑图、实体关系图、时序图和状态图，也可为同一张图切换画风。适用于需求评审、产品讲解和技术方案，默认输出 SVG，也可导出 PNG、JPG 和动态 GIF。
 license: MIT
 metadata:
-  version: "1.3.1"
+  version: "1.3.2"
   author: harry.ran
 ---
 
 # 软件、用户与业务场景绘图
 
-默认使用学术风和 SVG。用户指定风格、语言、文件格式或交付尺寸时，按指定项出图。内置示例默认中文，英文使用 `--lang en`，同步切换标题、节点、连线和逐帧图注。自定义脚本应保留可重绘的图源，修改措辞后复查文字宽度。
+同一张图支持**学术、手绘、漫画、工程蓝图**四种画风。用户可以直接说“用手绘风画任务重试状态图”，也可以说“把这张图换成工程蓝图，保留原来的状态和箭头”。
+
+![同一次暂时失败，任务从执行中转为待重试。四种风格分别对应 academic、handdrawn、anime 和 tech。](references/styles.zh-CN.svg)
+
+## 选择画风
+
+图的类型和画风可以分别指定。只换画风时，保留节点、术语、分支条件和连线方向。未指定时用学术风，输出 SVG。用户指定语言、格式或尺寸时按要求出图。
+
+| 风格 | 内置示例参数 | 什么时候用 |
+| --- | --- | --- |
+| 学术（默认） | `--style academic` | 技术文档和论文插图。用细线和留白区分层次，在正文栏宽下检查灰度打印时能否分清成功、失败和回退。 |
+| 手绘 | `--style handdrawn` | 白板讨论和方案草图。轮廓带轻微笔触，标签保持整齐，突出待讨论的分支。 |
+| 漫画 | `--style anime` | 教学和过程演示。用粗墨线、网点和对话框突出失败等关键事件。 |
+| 工程蓝图 | `--style tech` | 部署拓扑、协议和设备连接图。深色网格衬托节点边界，用空心圆标记连线起点。 |
+
+[对照完整的任务重试图](references/styles.png) · [设计取舍与调研来源](references/设计取舍.md)
 
 ## 先决定这张图要讲什么
 
@@ -31,20 +46,11 @@ metadata:
 
 同一业务可以有多张视图。比如[到店核销协作图](references/interaction.png)解释顾客、店员和预约服务如何处理重复核销，部署图则可以说明门店终端如何连到服务。可参看[上下文、拓扑、旅程与实体关系样张](references/views.png)。遇到新的业务问题，可用组件组合出合适的视图。作品可用于需求评审、演示、知识库或用户指定的其他载体。
 
-## 选风格
-
-| 参数 | 适合的内容与画法 |
-| --- | --- |
-| `academic`（默认） | 技术分析、论文式插图。用细线与留白建立层级，文字可选取；成功、失败、回退有清楚的动词或线型，灰度阅读仍能判断方向。按正文实际栏宽看一次。 |
-| `handdrawn` | 方案讨论和白板讲解。轮廓带轻微笔触，标签保持整齐，重点留给分叉或疑问点。 |
-| `anime` | 教学讲解和漫画式过程图。用漫画墨线、网点和分镜式强调表达节奏。节点、方向和术语与学术版本一致。 |
-| `tech` | 协议、设备和系统运行图。用工程蓝图的底色、线条和边界呈现结构，网格与标记退在正文后面。 |
-
-四种风格用同一关系图作对照，见[风格样张](references/styles.png)。需要比较可编辑源图、主题和导出格式时，见[设计取舍与调研来源](references/设计取舍.md)。
-
 ## 绘制和导出
 
-从绘图项目的根目录运行。下例使用项目级安装；全局安装时将 `SCRIPTS` 设为 `$HOME/.agents/skills/wuxi-fig/scripts`，其他安装位置用本技能入口旁的 `scripts/`。命令内置八个可修改的示例。系统上下文 `context`、业务协作 `interaction` 和实体关系 `entity` 提供了同一门店预约场景的不同视角；`journey` 展示读者取书旅程，`topology` 展示办公网络，`architecture`、`state` 和 `sequence` 分别展示架构、状态迁移和消息顺序。可参照[场景源码](scripts/scenario_layouts.py)组合出新的图。输出扩展名决定格式。
+从绘图项目的根目录运行。下例使用项目级安装；全局安装时将 `SCRIPTS` 设为 `$HOME/.agents/skills/wuxi-fig/scripts`，其他安装位置用本技能入口旁的 `scripts/`。八个内置示例都支持上述四种风格。默认中文，加 `--lang en` 可将标题、节点、连线和逐帧图注切换为英文。
+
+系统上下文 `context`、业务协作 `interaction` 和实体关系 `entity` 提供了同一门店预约场景的不同视角；`journey` 展示读者取书旅程，`topology` 展示办公网络，`architecture`、`state` 和 `sequence` 分别展示架构、状态迁移和消息顺序。可参照[场景源码](scripts/scenario_layouts.py)组合出新的图。输出扩展名决定格式。
 
 ```sh
 SCRIPTS=".agents/skills/wuxi-fig/scripts"
@@ -65,7 +71,7 @@ python3 "$SCRIPTS/draw_example.py" state 图/任务重试.gif --style anime --du
 
 位图导出仅处理可信、本地生成的 UTF-8 静态 SVG。明确指定像素宽高，使用内联属性和文档内片段引用。禁用 DTD、脚本、动态 SVG 元素、外部链接、样式表、滤镜图像与嵌入页面。GIF 请使用多张静态 SVG 帧。单帧最多 4 MiB，输入合计 16 MiB，最多 120 帧。缩放后每边 1–8192 像素，单帧最多 1600 万像素，总计不超过 3200 万像素。超限时请缩小倍率或拆分动画。此检查不提供不可信文件的隔离环境。
 
-正式文档可在专题目录维护自己的生成脚本，导入[公共组件](scripts/svgkit.py)，参照[可运行示例](scripts/draw_example.py)传入 `CheckedSVG(width, height, title, style="academic")`。用 `save(Path(...))` 写 SVG，再用[导出脚本](scripts/export_diagram.py)处理既有图或按播放顺序编号的一组 SVG 帧。
+自定义图保留可重绘的 Python 脚本。参照[可运行示例](scripts/draw_example.py)导入[公共组件](scripts/svgkit.py)，在创建画布时用 `style` 指定风格，例如 `CheckedSVG(width, height, title, style="handdrawn")`。换风格或改措辞后复查文字宽度。用 `save(Path(...))` 写 SVG，再用[导出脚本](scripts/export_diagram.py)处理既有图或按播放顺序编号的一组 SVG 帧。
 
 ```sh
 PYTHONPATH="$SCRIPTS" python3 "专题/draw.py"

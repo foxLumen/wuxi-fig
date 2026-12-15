@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# version: 1.3.1
+# version: 1.3.2
 # author: harry.ran
 """软件应用的技术、角色与业务视图。示例中的产品和约束均为虚构。"""
 

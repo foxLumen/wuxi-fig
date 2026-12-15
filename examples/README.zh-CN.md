@@ -21,16 +21,30 @@ python3 examples/payment.py sequence payment.svg
 
 要演示“查单后仍然没有结果”，可以让助手对照项目规则，在脚本里补出这条分支，重新生成两张图。先确认页面应该显示什么，避免把未确认的处理方式画成事实。
 
-## 八个内置示例
+## 同一张图换四种风格
 
-支付案例单独放在仓库的 `examples/` 里。只安装技能时，可以从下面的内置示例开始，把命令里的 `skills/` 换成 `.agents/skills/`。
+下面用内置的任务重试状态图做对照。八个内置示例都能用 `draw_example.py --style` 选择画风。支付案例有独立脚本 `payment.py`，它没有这个参数。
+
+![学术、手绘、漫画和工程蓝图四种风格下，任务暂时失败后都进入待重试状态。](../skills/wuxi-fig/references/styles.zh-CN.svg)
+
+在仓库根目录运行，生成四份独立的 SVG。只安装了技能时，把下面命令里的 `skills/` 换成 `.agents/skills/`。
+
+```sh
+for style in academic handdrawn anime tech; do
+  python3 skills/wuxi-fig/scripts/draw_example.py state "retry-$style.svg" --style "$style"
+done
+```
+
+写技术文档可以用学术风（`academic`，默认），开会讨论方案用手绘风（`handdrawn`）。讲解失败分支时，漫画风（`anime`）会把错误标在醒目的对话框里。工程蓝图（`tech`）用深色网格和浅色连线，适合展示系统连接。
+
+## 八个内置示例
 
 ```sh
 python3 skills/wuxi-fig/scripts/draw_example.py interaction check-in.svg
 python3 skills/wuxi-fig/scripts/draw_example.py state retry.svg --style tech --frames-dir frames
 ```
 
-第一条命令生成[门店协作图](../images/interaction.zh-CN.svg)。第二条生成任务重试状态图和六帧 SVG。用 `--lang en` 切换英文。`--style` 可选 `academic`（默认）、`handdrawn`、`anime` 或 `tech`，见[风格样张](../skills/wuxi-fig/references/styles.png)。
+第一条命令生成[门店协作图](../images/interaction.zh-CN.svg)。第二条生成任务重试状态图和六帧 SVG。加 `--lang en` 切换英文。
 
 | 示例 | 图里能看到什么 |
 | --- | --- |

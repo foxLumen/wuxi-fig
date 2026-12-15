@@ -21,16 +21,30 @@ python3 examples/payment.py sequence payment.svg --lang en
 
 What if the provider still has no result? Confirm what the page should show, then ask your agent to add that branch to the script and redraw both views.
 
-## Eight built-in examples
+## One diagram in four styles
 
-The payment example lives in the repository’s `examples/` directory. If you installed only the skill, try these built-in examples instead. Replace `skills/` with `.agents/skills/` in your project.
+Compare the same job retry in four styles. All eight built-in examples accept `--style` through `draw_example.py`. The separate payment script, `payment.py`, has no style flag.
+
+![The academic, hand-drawn, comic and blueprint styles show the same transition from Running to Retry delay.](../skills/wuxi-fig/references/styles.en.svg)
+
+Run this loop from the repository root to save four SVGs. If you installed only the skill, replace `skills/` with `.agents/skills/` in the commands below.
+
+```sh
+for style in academic handdrawn anime tech; do
+  python3 skills/wuxi-fig/scripts/draw_example.py state "retry-$style.svg" --lang en --style "$style"
+done
+```
+
+Academic (`academic`, the default) uses fine lines for technical documents. Hand-drawn (`handdrawn`) works well for whiteboard discussions. Comic (`anime`) draws attention to the error with a speech bubble. Blueprint (`tech`) uses light lines on a dark grid to show system connections.
+
+## Eight built-in examples
 
 ```sh
 python3 skills/wuxi-fig/scripts/draw_example.py interaction check-in.svg --lang en
 python3 skills/wuxi-fig/scripts/draw_example.py state retry.svg --lang en --style tech --frames-dir frames
 ```
 
-The first command draws the [check-in diagram](../images/interaction.en.svg). The second saves the retry diagram and six numbered SVG frames. Choose a [style](../skills/wuxi-fig/references/styles.png) with `--style academic` (default), `handdrawn`, `anime` or `tech`.
+The first command draws the [check-in diagram](../images/interaction.en.svg). The second saves the retry diagram and six numbered SVG frames.
 
 | Example | What it shows |
 | --- | --- |
