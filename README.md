@@ -2,17 +2,17 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-Wuxi Fig is a diagramming skill for coding agents. Product managers can walk a team through a workflow and its edge cases. Developers can illustrate system architecture, service calls and data relationships.
+Wuxi Fig helps coding agents **choose a diagram based on what the reader needs to know**. Looking at the same workflow, a product manager might ask where a customer got stuck. A developer might ask which call failed.
 
-Tell the agent who will read the diagram and what they need to understand. It picks a view and draws the SVG with Python. Keep the script alongside the diagram in your repo so you can revise it when an API or a business rule changes.
+The agent checks the code, API contracts and business rules, then draws the SVG with Python. Keep the script alongside the diagram in Git so you can redraw it when the workflow changes.
 
 ## Why did two taps on Pay result in one charge?
 
-A customer taps Pay, waits for the page to time out and taps again. Follow the two messages from the merchant to the provider. The first requests a charge. The second checks the status of the original payment, `P-42`.
+**Developers can trace the calls in the sequence diagram.** The red arrow points back to the merchant. The × shows that the reply was lost in transit. When the customer taps Pay again after a timeout, the merchant only checks payment `P-42`.
 
-![Checkout sends two requests. The merchant requests a charge on the first tap and checks payment P-42 on the second.](images/payment.en.gif)
+![The first charge succeeds but the reply is lost. The second tap checks the original payment and the provider confirms it was paid.](images/payment.en.gif)
 
-For a product review, switch to the [checkout diagram](images/checkout.en.svg). It shows that the provider has already charged the customer while the screen still says “Pending.”
+**Product managers can check the [checkout diagram](images/checkout.en.svg).** The screen still says “Pending” after the provider has charged the customer.
 
 [Static diagrams and commands](examples/README.md) · [Python source](examples/payment.py) · [Eight built-in examples](examples/README.md#eight-built-in-examples)
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# version: 1.3.0
+# version: 1.3.1
 # author: harry.ran
 """把自包含 SVG 导出为 PNG、白底 JPEG 或逐帧 GIF。"""
 

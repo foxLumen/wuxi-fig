@@ -3,7 +3,7 @@ name: wuxi-fig
 description: 为软件应用的设计、开发和业务沟通绘图。从读者的问题出发，呈现用户与角色、业务场景、跨系统协作、部署拓扑、数据关系或运行行为。适用于需求评审、产品讲解、技术方案和演示，默认学术风 SVG，也可导出 PNG、JPG 和动态 GIF。
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
   author: harry.ran
 ---
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# version: 1.3.0
+# version: 1.3.1
 # author: harry.ran
 """Two views of a fictional payment timeout. All labels and events are local."""
 import argparse
@@ -32,11 +32,11 @@ def checkout(lang):
     return s
 
 
-# The lost reply stops short of the merchant. The second request only reads P-42.
+# The arrow shows the intended direction. The cross marks a reply lost in transit.
 EVENTS = (
     (0, 1, "首次点支付", "Tap Pay"),
     (1, 2, "发起扣款 P-42", "Charge P-42"),
-    (2, None, "扣款成功，回执丢失", "Charged, reply lost"),
+    (2, None, "扣款成功，回执途中丢失", "Charge succeeded, reply lost"),
     (0, 1, "超时后再次点支付", "Tap again after timeout"),
     (1, 2, "查询原支付单 P-42", "Check status of P-42"),
     (2, 1, "P-42 已支付", "P-42 is paid"),
@@ -58,12 +58,17 @@ def sequence(lang, step=None):
         if active:
             s.rect(16, y-25, 678, 34, C_WARN if receiver is None else C_HI, "none")
         x1 = xs[sender]
-        x2 = xs[receiver] if receiver is not None else xs[1]+58
+        x2 = xs[receiver] if receiver is not None else xs[1]
         color = C_BAD if receiver is None else C_OK if i >= 4 else C_LINE
-        s.text((x1+x2)/2, y-13, t(zh, en), size=15, fill=color, weight="bold" if active else "normal")
+        label_y = y-16 if receiver is None else y-13
+        s.text((x1+x2)/2, label_y, t(zh, en), size=15, fill=color, weight="bold" if active else "normal")
         if receiver is None:
-            s.line([(x1, y), (x2, y)], color, dash="5 4", sw=2)
-            s.text(x2, y, "×", size=25, fill=color, weight="bold")
+            s.arrow([(x1, y), (x2, y)], color, dash="6 4", sw=2.6 if active else 1.8)
+            mid = (x1+x2)/2
+            paper = s.color(C_WARN) if active else s.theme.paper
+            s.parts.append(f'<circle cx="{mid}" cy="{y}" r="9.5" fill="{paper}"/>')
+            s.parts.append(f'<path d="M {mid-5} {y-5} l 10 10 m 0 -10 l -10 10" '
+                           f'fill="none" stroke="{s.color(color)}" stroke-width="2.5" stroke-linecap="round"/>')
         else:
             s.arrow([(x1, y), (x2, y)], color, dash="6 4" if i >= 5 else None, sw=2.6 if active else 1.6)
     s.text(23, 379, t("第二次点击查的是 P-42 的结果，没有发起新扣款。",

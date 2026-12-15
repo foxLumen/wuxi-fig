@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# version: 1.3.0
+# version: 1.3.1
 # author: harry.ran
 """Run with python3 -m unittest discover -s tests. Set WUXI_BITMAPS=1 for rendering."""
 import os
