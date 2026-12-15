@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# version: 1.2.2
+# version: 1.3.0
 # author: harry.ran
 """技术文档的 SVG 绘图组件，提供状态节点、分层泳道、时序消息和布局检查。"""
 from __future__ import annotations

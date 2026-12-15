@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 448" width="912" height="448" role="img" aria-label="Booking check-in">
+<title>Booking check-in</title>
+<defs><marker id="m0" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 .5 L8.5 4.5 L0 8.5 z" fill="#2f363e"/></marker><marker id="m1" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 .5 L8.5 4.5 L0 8.5 z" fill="#1f5a4c"/></marker><marker id="m2" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 .5 L8.5 4.5 L0 8.5 z" fill="#8c3a36"/></marker></defs>
+<rect width="912" height="448" fill="#ffffff"/>
+<text x="26" y="26" font-size="20" text-anchor="start" font-weight="bold" fill="#181c20" font-family="Songti SC, STSong, Noto Serif CJK SC, Georgia, serif" dominant-baseline="middle">Booking check-in</text>
+<path d="M26 60 h860" stroke="#aeb6bf" stroke-width=".8"/>
+<text x="40" y="80" font-size="14" text-anchor="start" font-weight="bold" fill="#181c20" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" dominant-baseline="middle">Customer</text>
+<path d="M26 166 h860" stroke="#aeb6bf" stroke-width=".8"/>
+<text x="40" y="186" font-size="14" text-anchor="start" font-weight="bold" fill="#181c20" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" dominant-baseline="middle">Staff</text>
+<path d="M26 267 h860" stroke="#aeb6bf" stroke-width=".8"/>
+<text x="40" y="287" font-size="14" text-anchor="start" font-weight="bold" fill="#181c20" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" dominant-baseline="middle">Booking service</text>
+<rect x="166" y="86" width="150" height="42" rx="1.5" fill="#ffffff" stroke="#181c20" stroke-width="1" stroke-linejoin="round"/>
+<text x="241.0" y="107.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#181c20" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" dominant-baseline="middle">Show code</text>
+<rect x="166" y="188" width="150" height="42" rx="1.5" fill="#ffffff" stroke="#181c20" stroke-width="1" stroke-linejoin="round"/>
+<text x="241.0" y="209.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#181c20" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" dominant-baseline="middle">Scan code</text>
+<rect x="166" y="294" width="150" height="42" rx="1.5" fill="#ffffff" stroke="#181c20" stroke-width="1" stroke-linejoin="round"/>
+<text x="241.0" y="315.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#181c20" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" dominant-baseline="middle">Check booking</text>
+<rect x="446" y="86" width="150" height="42" rx="1.5" fill="#ffffff" stroke="#181c20" stroke-width="1" stroke-linejoin="round"/>
+<text x="521.0" y="107.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#181c20" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" dominant-baseline="middle">Enter</text>
+<rect x="446" y="188" width="150" height="42" rx="1.5" fill="#ffffff" stroke="#181c20" stroke-width="1" stroke-linejoin="round"/>
+<text x="521.0" y="209.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#181c20" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" dominant-baseline="middle">Admit customer</text>
+<rect x="446" y="294" width="150" height="42" rx="1.5" fill="#ffffff" stroke="#181c20" stroke-width="1" stroke-linejoin="round"/>
+<text x="521.0" y="315.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#181c20" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" dominant-baseline="middle">Record check-in</text>
+<rect x="688" y="86" width="150" height="42" rx="1.5" fill="#ffffff" stroke="#181c20" stroke-width="1" stroke-linejoin="round"/>
+<text x="763.0" y="107.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#181c20" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" dominant-baseline="middle">Review past visit</text>
+<rect x="688" y="188" width="150" height="42" rx="1.5" fill="#ffffff" stroke="#181c20" stroke-width="1" stroke-linejoin="round"/>
+<text x="763.0" y="209.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#181c20" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" dominant-baseline="middle">Explain prior visit</text>
+<rect x="688" y="294" width="150" height="42" rx="1.5" fill="#ffffff" stroke="#181c20" stroke-width="1" stroke-linejoin="round"/>
+<text x="763.0" y="315.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#181c20" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" dominant-baseline="middle">Keep first entry</text>
+<path d="M 241 128 L 241 188" fill="none" stroke="#2f363e" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#m0)"/>
+<rect x="265.775" y="149.375" width="34.45" height="17.25" rx="1.5" fill="#ffffff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<text x="283.0" y="158.0" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#181c20" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" dominant-baseline="middle">Code</text>
+<path d="M 241 230 L 241 294" fill="none" stroke="#2f363e" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#m0)"/>
+<rect x="256.115" y="253.375" width="53.77" height="17.25" rx="1.5" fill="#ffffff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<text x="283.0" y="262.0" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#181c20" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" dominant-baseline="middle">Check in</text>
+<path d="M 316 315 L 446 315" fill="none" stroke="#1f5a4c" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#m1)"/>
+<rect x="341.2925" y="296.375" width="79.41499999999999" height="17.25" rx="1.5" fill="#ffffff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<text x="381.0" y="305.0" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#1f5a4c" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" dominant-baseline="middle">Valid, unused</text>
+<path d="M 241 336 L 241 373 L 763 373 L 763 336" fill="none" stroke="#8c3a36" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#m2)"/>
+<rect x="458.4000000000001" y="354.375" width="111.03999999999996" height="17.25" rx="1.5" fill="#ffffff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<text x="513.9200000000001" y="363.0" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#8c3a36" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" dominant-baseline="middle">Already checked in</text>
+<path d="M 521 294 L 521 230" fill="none" stroke="#1f5a4c" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#m1)"/>
+<rect x="536.2875" y="253.375" width="53.425000000000004" height="17.25" rx="1.5" fill="#ffffff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<text x="563.0" y="262.0" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#1f5a4c" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" dominant-baseline="middle">Success</text>
+<path d="M 521 188 L 521 128" fill="none" stroke="#1f5a4c" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#m1)"/>
+<path d="M 763 294 L 763 230" fill="none" stroke="#8c3a36" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#m2)"/>
+<rect x="774.9525" y="253.375" width="60.09499999999999" height="17.25" rx="1.5" fill="#ffffff" stroke="none" stroke-width="1" stroke-linejoin="round"/>
+<text x="805.0" y="262.0" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#8c3a36" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" dominant-baseline="middle">Duplicate</text>
+<path d="M 763 188 L 763 128" fill="none" stroke="#8c3a36" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#m2)"/>
+<text x="26" y="418" font-size="13" text-anchor="start" font-weight="normal" fill="#4b525a" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Helvetica Neue, Arial, sans-serif" dominant-baseline="middle">A second scan retrieves the original check-in without adding a new entry.</text>
+</svg>

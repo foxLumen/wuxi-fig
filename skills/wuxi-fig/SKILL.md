@@ -3,13 +3,13 @@ name: wuxi-fig
 description: 为软件应用的设计、开发和业务沟通绘图。从读者的问题出发，呈现用户与角色、业务场景、跨系统协作、部署拓扑、数据关系或运行行为。适用于需求评审、产品讲解、技术方案和演示，默认学术风 SVG，也可导出 PNG、JPG 和动态 GIF。
 license: MIT
 metadata:
-  version: "1.2.2"
+  version: "1.3.0"
   author: harry.ran
 ---
 
 # 软件、用户与业务场景绘图
 
-默认使用学术风和 SVG。用户指定风格、文件格式或交付尺寸时，按指定项出图。同一份绘图脚本维护节点、关系和文字，风格与导出格式可以独立选择。
+默认使用学术风和 SVG。用户指定风格、语言、文件格式或交付尺寸时，按指定项出图。内置示例默认中文，英文使用 `--lang en`，同步切换标题、节点、连线和逐帧图注。自定义脚本应保留可重绘的图源，修改措辞后复查文字宽度。
 
 ## 先决定这张图要讲什么
 
@@ -49,6 +49,7 @@ metadata:
 ```sh
 SCRIPTS=".agents/skills/wuxi-fig/scripts"
 python3 "$SCRIPTS/draw_example.py" state 图/任务重试.svg
+python3 "$SCRIPTS/draw_example.py" interaction 图/check-in.svg --lang en
 python3 "$SCRIPTS/draw_example.py" interaction 图/到店核销.png --scale 2
 python3 "$SCRIPTS/draw_example.py" journey 图/读者取书.svg
 python3 "$SCRIPTS/draw_example.py" architecture 图/查询架构.png --style handdrawn --scale 2

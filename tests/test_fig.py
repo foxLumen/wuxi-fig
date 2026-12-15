@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# version: 1.2.2
+# version: 1.3.0
 # author: harry.ran
 """Run with python3 -m unittest discover -s tests. Set WUXI_BITMAPS=1 for rendering."""
 import os
@@ -27,10 +27,10 @@ class FigureTests(unittest.TestCase):
         self.out.write_bytes(b"previous")
         self.svg.write_text('<svg width="80" height="60"/>')
 
-    def draw(self, layout, name, style="academic"):
+    def draw(self, layout, name, style="academic", *options):
         out = self.folder / name
         subprocess.run([sys.executable, str(SCRIPTS / "draw_example.py"),
-                        layout, str(out), "--style", style], check=True)
+                        layout, str(out), "--style", style, *options], check=True)
         return out
 
     def test_standalone_license(self):
@@ -46,10 +46,29 @@ class FigureTests(unittest.TestCase):
     def test_examples(self):
         for layout in "architecture topology context journey entity interaction sequence state".split():
             for style in ("academic", "anime", "handdrawn", "tech"):
-                with self.subTest(layout=layout, style=style):
-                    f = self.draw(layout, "diagram.svg", style)
-                    self.assertTrue(ElementTree.parse(f).getroot().tag.endswith("}svg"))
-                    export.checked_inputs([f], 1)
+                for lang in ("zh-CN", "en"):
+                    with self.subTest(layout=layout, style=style, lang=lang):
+                        options = ["--lang", "en"] if lang == "en" else []
+                        f = self.draw(layout, "diagram.svg", style, *options)
+                        root = ElementTree.parse(f).getroot()
+                        self.assertTrue(root.tag.endswith("}svg"))
+                        check = self.assertNotRegex if lang == "en" else self.assertRegex
+                        check("".join(root.itertext()), r"[\u4e00-\u9fff]")
+                        export.checked_inputs([f], 1)
+                        if layout == "interaction" and style == "academic":
+                            sample = SCRIPTS.parents[2] / f"images/interaction.{lang}.svg"
+                            self.assertEqual(f.read_bytes(), sample.read_bytes())
+
+    def test_english_storyboards(self):
+        for layout, count in (("state", 6), ("sequence", 5), ("interaction", 6)):
+            frames = self.folder / layout
+            self.draw(layout, "sample.svg", "academic", "--lang", "en", "--frames-dir", frames)
+            files = sorted(frames.glob("*.svg"))
+            self.assertEqual(len(files), count)
+            for index, frame in enumerate(files, 1):
+                text = "".join(ElementTree.parse(frame).getroot().itertext())
+                self.assertIn(f"{index} / {count}", text)
+                self.assertNotRegex(text, r"[\u4e00-\u9fff]")
 
     def test_budget_before_render(self):
         with patch.object(export, "render_sources") as renderer:
@@ -109,6 +128,18 @@ class FigureTests(unittest.TestCase):
             with self.assertRaises(subprocess.TimeoutExpired):
                 export.render_sources([b""], 1)
             self.assertFalse(chrome.call_args.args[2].exists())
+
+    @unittest.skipUnless(os.getenv("WUXI_BITMAPS") == "1", "optional renderer")
+    def test_readme_animations(self):
+        from PIL import Image, ImageSequence
+        root = SCRIPTS.parents[2]
+        for lang, doc in (("zh-CN", "README.zh-CN.md"), ("en", "README.md")):
+            sample = f"images/state.{lang}.gif"
+            self.assertIn(f"]({sample})", (root / doc).read_text())
+            with Image.open(root / sample) as image:
+                self.assertEqual((image.size, image.n_frames, image.info.get("loop")), ((680, 294), 6, 0))
+                for frame in ImageSequence.Iterator(image):
+                    self.assertEqual(frame.info.get("duration"), 1200)
 
     @unittest.skipUnless(os.getenv("WUXI_BITMAPS") == "1", "optional renderer")
     def test_bitmaps(self):
