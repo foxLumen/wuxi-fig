@@ -3,7 +3,7 @@ name: wuxi-fig
 description: 为软件设计和业务沟通绘图，支持学术（默认）、手绘、漫画、工程蓝图四种风格。可绘制架构图、业务流程图、用户旅程图、部署拓扑图、实体关系图、时序图和状态图，也可为同一张图切换画风。适用于需求评审、产品讲解和技术方案，默认输出 SVG，也可导出 PNG、JPG 和动态 GIF。
 license: MIT
 metadata:
-  version: "1.3.2"
+  version: "1.3.3"
   author: harry.ran
 ---
 

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-# version: 1.3.2
+# version: 1.3.3
 # author: harry.ran
 """Run with python3 -m unittest discover -s tests. Set WUXI_BITMAPS=1 for rendering."""
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import shutil
 import subprocess
 import sys
@@ -43,6 +43,43 @@ class FigureTests(unittest.TestCase):
         self.assertEqual((target/"LICENSE").read_bytes(), license_text)
         header = (target/"SKILL.md").read_text().split("\n---\n", 1)[0]
         self.assertIn("license: MIT", header.splitlines())
+
+    def test_public_tree_whitelist(self):
+        root = SCRIPTS.parents[2]
+        allowed_root = {
+            ".gitignore", "CONTRIBUTING.md", "LICENSE", "PRIVACY.md",
+            "README.md", "README.zh-CN.md", "SECURITY.md", "THIRD_PARTY_NOTICES.md",
+            "guide.md", "guide.zh-CN.md",
+        }
+        allowed_dirs = {".github", "examples", "images", "skills", "tests"}
+        allowed_suffixes = {".gif", ".md", ".png", ".py", ".svg", ".yaml", ".yml"}
+        if (root / ".git").exists():
+            raw = subprocess.check_output(
+                ["git", "-c", "core.quotepath=false", "-C", str(root), "ls-files", "-z"]
+            ).decode("utf-8")
+            paths = [p for p in raw.split("\0") if p]
+        else:
+            paths = [
+                p.relative_to(root).as_posix()
+                for p in root.rglob("*")
+                if p.is_file() and "__pycache__" not in p.parts and p.suffix not in {".pyc", ".pyo"}
+            ]
+        self.assertTrue(paths)
+        for path in paths:
+            parts = PurePosixPath(path).parts
+            if any(part.startswith(".") for part in parts):
+                valid_dot = path == ".gitignore" or (
+                    len(parts) == 3 and parts[:2] == (".github", "workflows")
+                    and not parts[2].startswith(".")
+                    and PurePosixPath(path).suffix in {".yaml", ".yml"}
+                )
+                self.assertTrue(valid_dot, f"unapproved dot path: {path}")
+            if len(parts) == 1:
+                self.assertIn(path, allowed_root, path)
+            else:
+                self.assertIn(parts[0], allowed_dirs, path)
+            if parts[-1] not in {".gitignore", "LICENSE"}:
+                self.assertIn(PurePosixPath(path).suffix, allowed_suffixes, path)
 
     def test_examples(self):
         for layout in "architecture topology context journey entity interaction sequence state".split():
